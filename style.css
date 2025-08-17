@@ -1,0 +1,631 @@
+*{
+    margin: 0;
+    padding: 0;
+  }
+
+  body .extra{
+    height: 100px;
+    width: 100%;
+    display: none;
+  }
+
+  /* Navbar  */
+
+  .navbar{
+    background-color: black;
+    height: 60px;
+    display: flex;
+    position: fixed;
+    z-index: 999;
+    box-shadow: 0 0 10px black;
+  }
+  a{
+    color: white;
+    text-decoration: none;
+    transition: 0.3s ease;
+  }
+  a:hover{
+    color: rgb(131, 235, 13);
+  }
+  .navbar .all-container{
+    display: none;
+  }
+  .navbar #right #return-order{
+    display: flex;
+    flex-direction: column;
+  }
+  .navbar .fa-bars{
+  display: none;
+  position: absolute;
+  color: white;
+  z-index: 1000;
+}
+  .navbar #right{
+    display: flex;
+    flex-direction: row;
+    width: 30vw;
+    justify-content: space-around;
+    align-items: center;
+  }
+  .navbar #left{
+    display: flex;
+    justify-content: space-between;
+    width: 30vw;
+    align-items: center;
+  }
+  .navbar #left .logo{
+    width: 30%;
+    font-size: 40px;
+    font-family: cursive;
+  }
+  .navbar #logo{
+    color: rgb(6, 167, 6);
+  }
+  .navbar #middle{
+    width: 40vw;
+    position: relative;
+    left: 10px;
+  }
+  .navbar #middle .searchIcon{
+    color: black;
+    position: absolute;
+    z-index: 9;
+    top: 20px;
+  }
+  .navbar #middle #searchBox{
+    width: 90%;
+    height: 80%;
+    display: flex;
+    position: relative;
+    top: 5%;
+    border-radius: 20px;
+    padding-left: 30px;
+  }
+
+  /* section - 1 */
+
+#section-1{
+  height: 100vh;
+  width: 100%;
+  background-image: url("shoppingback.jpg");
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+  cursor: default;
+}
+#section-1 h4{
+  font-size: 24px;
+  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  animation: fadeInDown 3s ease-out forwards;
+}
+#section-1 h1{
+  font-size: 50px;
+  animation: fadeInDown 2s ease-out forwards;
+}
+#section-1 #n2{
+  color: rgb(150, 115, 69);
+  animation: fadeInDown 0.9s ease-out forwards;
+}
+@keyframes fadeInDown {
+  from { 
+    opacity: 0;
+    transform: translateY(-30px);
+    scale: 1.5;
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0px);
+    scale: 1;
+  }
+}
+#section-1 h3{
+  font-size: 20px;
+  animation: fadeInUp 0.9s ease-out forwards;
+}
+#section-1 p{
+  font-size: 20px;
+  animation: fadeInUp 1.5s ease-out forwards;
+}
+#section-1 p:hover{
+  color: rgba(0, 0, 0, 0.575);
+}
+#section-1 a button{
+  background-color: rgb(255, 217, 0);
+  font-size: 15px;
+  font-weight: bold;
+  color: brown;
+  height: 55px;
+  width: 150px;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 10px yellow;
+  transition: 0.2s ease;
+  border: 1px;
+  animation: fadeInUp 2s ease-out forwards;
+  position: relative;
+  top: 18px;
+  transition: 0.2s ease;
+}
+#section-1 button:hover{
+  background-color: rgb(255, 217, 0);
+  color: rgb(255, 0, 0);
+  font-size: 18px;
+  font-weight: bolder;
+  height: 52px;
+  width: 140px;
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+    scale: 1.5;
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0px);
+    scale: 1;
+  }
+}
+
+/* features- section */
+/* Blur effect when popup is open */
+@keyframes popupShow {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.blur {
+  filter: blur(5px);
+  pointer-events: none;
+}
+
+/* Popup Overlay */
+.features .popupOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none; /* hidden by default */
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: 1s ease-in;
+}
+
+/* Popup Image Styling */
+.features .popupOverlay img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #000;
+  background-color: #f3b48f;
+  animation: popupShow 0.4s ease forwards;
+}
+
+.features .cta{
+  border: solid 2px #F5C9B0;
+  background-color: #F5C9B0;
+  box-shadow: 0 0 10px #F5C9B0;
+  font-weight: bolder;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  cursor: pointer;
+}
+.features .cta:hover{
+  background-color: #f3b48f;
+  font-size: medium;
+}
+#features{
+  height: 50vh;
+  width: 100%;
+}
+#features .fe-box {
+  height: 60%;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  position: relative;
+  top: 60px;
+}
+#features .fe-box .features-class{
+  display: flex;
+  flex-direction: column;
+  height: 70%;
+  width: 10%;
+  gap: 30px;
+}
+#features .fe-box img{
+  height: 80%;
+  width: 90%;
+  border-radius: 30px;
+  box-shadow: 0 5px 0 greenyellow;
+}
+#features .fe-products{
+  display: flex;
+  position: relative;
+  top: 20%;
+  flex-direction: column;
+  text-align: center;
+  gap: 10px;
+}
+#features .fe-products h1{
+  font-size: 50px;
+  font-weight: bolder;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  animation: fadeInDown 5s ease-out forwards;
+}
+#features .pro {
+  width: 25%;
+  min-width: 250px;
+  padding: 10px 12px;
+  border: 2px solid rgb(243, 232, 188);
+  border-radius: 20px;
+  cursor: pointer;
+  position: relative;
+  top: 150px;
+  height: 70%;
+}
+#features .pro img{
+  width: 100%;
+  border-radius: 20px;
+  height: 70%;
+}
+#features .pro img:hover{
+  box-shadow: 0 0 5px black;
+}
+#features .pro:hover{
+  box-shadow: 0 0 5px black;
+}
+#features .des{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#features .des span{
+  font-size: 20px;
+  font-weight: lighter;
+}
+#features .des h1{
+  font-size: 25px;
+}
+#features .star{
+  color: gold;
+}
+#features .pro .fa-solid{
+
+  position: absolute;
+  left: 267px;
+  bottom: 20px;
+  font-size: 38px;
+  color: green;
+}
+#features .pro .fa-solid:hover{
+  color: rgb(4, 187, 4);
+  font-size: 42px;
+}
+#features .pro-container{
+  display: flex;
+  flex-direction: row;
+}
+#features .pro-container-2{
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  bottom: 70%;
+}
+#features .pro-container-3{
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  bottom: 173%;
+}
+.features{
+  position: relative;
+  margin-bottom: 400px;
+}
+
+/* footer */
+
+footer{
+  height: 60vh;
+  background-color: rgb(9, 8, 54);
+  display: flex;
+  flex-direction: row;
+  color: white;
+  justify-content: space-around;
+  position: relative;
+}
+footer .links{
+  padding: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+footer .links h2{
+  color: rgb(7, 7, 156);
+}
+footer .links a:hover{
+  text-decoration: underline;
+  color: blue;
+}
+
+
+.tshirt-details{
+  display: flex;
+  position: absolute;
+  z-index: 20;
+  background-color: rgba(255, 228, 196, 0.699);
+}
+
+body .back-btn{
+  background-color: black;
+  color: white;
+  display: flex;
+  align-items: center;
+  height: 50px;
+  width: 100px;
+  justify-content: center;
+  position: absolute;
+  left: 47%;
+  font-size: 15px;
+  font-weight: bold;
+  border-radius: 10px;
+  box-shadow: 0 0 10px grey;
+}
+
+
+
+
+/* responsive-1 */
+
+@media (max-width: 799px) {
+
+  .navbar .all-container{
+    display: flex;
+    color: white;
+  }
+  
+  /* .navbar */
+  
+  .navbar {
+    background-color: rgba(0, 0, 0, 0.829);
+    height: 60px;
+    display: flex;
+    position: fixed;
+    z-index: 999;
+    box-shadow: 0 0 10px black;
+    width: 100%;
+}
+.navbar #left {
+    display: none;
+}
+.navbar #middle #searchBox {
+    display: none;
+    width: 80vw;
+}
+.navbar .fa-solid{
+  display: inline-flex;
+  position: absolute;
+  color: white;
+  left: 85vw;
+  justify-content: center;
+  align-items: center;
+}
+.navbar #logo {
+    color: rgb(6, 167, 6);
+}
+.navbar #right {
+    display: none;
+}
+.navbar .fa-bars{
+  display: inline-flex;
+  position: absolute;
+  color: white;
+  z-index: 1000;
+  left: 10px;
+}
+
+
+/* .features */
+#features .fe-box {
+    height: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    position: relative;
+    top: 60px;
+}
+#features .fe-box img {
+  height: 80%;
+  width: 136%;
+  border-radius: 30px;
+  box-shadow: 0 5px 0 greenyellow;
+}
+#features .fe-box h4{
+  font-size: 13px;
+}
+
+
+/* section-1 */
+#section-1 {
+    height: 100vh;
+    width: 100%;
+    background-image: url("shoppingback.jpg");
+    background-size: cover;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    cursor: default;
+    position: relative;
+    top: 60px;
+}
+#section-1 h1,
+#section-1 h3,
+#section-1 h4,
+#section-1 p,
+#section-1 a {
+  position: relative;
+  top: 85px;
+}
+#section-1 a button{
+  height: 40px;
+  width: 100px;
+  font-size: 12px;
+}
+
+/* section -2  */
+#features .pro .fa-solid {
+    position: absolute;
+    left: 220px;
+    bottom: 20px;
+    font-size: 38px;
+    color: green;
+}
+#features .pro-container,
+#features .pro-container-2,
+#features .pro-container-3{
+  display: flex;
+  scroll-behavior: smooth;
+  overflow-x: auto;
+}
+#features .des{
+  scroll-behavior: smooth;
+  overflow-x: auto;
+}
+
+/* footer   */
+
+
+footer {
+    height: 90vh;
+    background-color: rgb(9, 8, 54);
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    color: white;
+    justify-content: space-around;
+    width: 100%;
+}
+footer .links {
+
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 25%;
+    
+}
+footer .links a{
+  text-decoration: underline;
+}
+footer .links h2{
+  color: rgb(123, 123, 236);
+  text-decoration: none;
+}
+body .back-btn {
+    background-color: black;
+    color: white;
+    display: flex;
+    align-items: center;
+    height: 50px;
+    width: 100px;
+    justify-content: center;
+    position: absolute;
+    left: 39%;
+    bottom: 10%;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 10px;
+    box-shadow: 0 0 10px grey;
+}
+.features .popupOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: 1s ease-in;
+}
+.features .popupOverlay img {
+  max-width: 70%;
+  max-height: 90%;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #000;
+  background-color: #f3b48f;
+  animation: popupShow 0.4s ease forwards;
+  position: relative;
+  right: 20px;
+}
+}
+
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes fadeOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+}
+
+.fade-in-right {
+  animation: fadeInRight 0.3s ease forwards;
+}
+.fade-out-right {
+  animation: fadeOutRight 0.8s ease forwards;
+}
+
+
+
+/* shop background  */
+
+.body {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  z-index: 0; /* Important */
+}
+
+.body::before {
+  content: "";
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('fashion.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.2; 
+  z-index: -1; 
+  pointer-events: none; 
+
+}
